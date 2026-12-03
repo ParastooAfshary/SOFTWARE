@@ -9,8 +9,8 @@ import java.util.UUID;
 
 public class ReviewService {
     private final Map<String, Review> reviews;
-    private final OrderService orderService;
-    public ReviewService(OrderService orderService) {
+    private final CustomerOrderReader orderService;
+    public ReviewService(CustomerOrderReader orderService) {
         this.reviews = new LinkedHashMap<>();
         this.orderService = Objects.requireNonNull(orderService);
     }

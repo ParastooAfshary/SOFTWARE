@@ -8,9 +8,9 @@ import java.util.UUID;
 
 public class PaymentService {
     private final Map<String, Payment> payments;
-    private final OrderService orderService;
+    private final PaymentOrderAccess orderService;
     private final PaymentGateway gateway;
-    public PaymentService(OrderService orderService, PaymentGateway gateway) {
+    public PaymentService(PaymentOrderAccess orderService, PaymentGateway gateway) {
         this.payments = new LinkedHashMap<>();
         this.orderService = Objects.requireNonNull(orderService);
         this.gateway = Objects.requireNonNull(gateway);
@@ -22,19 +22,7 @@ public class PaymentService {
         if (payments.values().stream().anyMatch(p -> p.getOrderId().equals(orderId)
                 && p.getStatus() == PaymentStatus.PENDING))
             throw new IllegalStateException("Payment already in progress.");
-        Payment payment = new Payment(UUID.randomUUID().toString(), orderId, order.getTotalAmount());
-        payments.put(payment.getId(), payment);
-        try {
-            PaymentResult result = gateway.requestPayment(payment);
-            confirmPayment(payment.getId(), result);
-        } catch (RuntimeException error) {
-            if (payment.getStatus() == PaymentStatus.PENDING) {
-                payment.markFailed();
-                order.markPaymentFailed();
-            }
-            throw error;
-        }
-        return payment;
+        return executeAttempt(order);
     }
     public void confirmPayment(String paymentId, PaymentResult result) {
         Payment payment = payments.get(paymentId);
@@ -43,7 +31,6 @@ public class PaymentService {
         if (result == null || !paymentId.equals(result.getPaymentId()))
             throw new IllegalArgumentException("Payment result belongs to a different transaction.");
         // Order lookup is internal: this payment was created after customer access checks.
-        // It is still found through a customer-specific service call with the original ID.
         Order order = orderService.findOrderForPayment(payment.getOrderId());
         if (order.getStatus() == OrderStatus.PAID) throw new IllegalStateException("Order already paid.");
         if (gateway.verifyPayment(payment, result)) {
@@ -60,10 +47,15 @@ public class PaymentService {
     public Payment retryPayment(String customerId, String orderId) {
         Order order = orderService.getOrderForCustomer(customerId, orderId);
         if (!order.canRetryPayment()) throw new IllegalStateException("Order is not eligible for retry.");
-        Payment payment = new Payment(UUID.randomUUID().toString(), orderId, order.getTotalAmount());
+        return executeAttempt(order);
+    }
+
+    private Payment executeAttempt(Order order) {
+        Payment payment = new Payment(UUID.randomUUID().toString(), order.getId(), order.getTotalAmount());
         payments.put(payment.getId(), payment);
         try {
-            confirmPayment(payment.getId(), gateway.requestPayment(payment));
+            PaymentResult result = gateway.requestPayment(payment);
+            confirmPayment(payment.getId(), result);
         } catch (RuntimeException error) {
             if (payment.getStatus() == PaymentStatus.PENDING) {
                 payment.markFailed();
@@ -72,12 +64,6 @@ public class PaymentService {
             throw error;
         }
         return payment;
-    }
-    /** CLI-only control of a demonstration gateway; never connects to a bank. */
-    public void setSimulationOutcome(String outcome) {
-        if (!(gateway instanceof SimulatedPaymentGateway simulated))
-            throw new IllegalStateException("Payment gateway is not simulated.");
-        simulated.setNextOutcome(outcome);
     }
     public Payment getPayment(String paymentId) {
         Payment payment = payments.get(paymentId);

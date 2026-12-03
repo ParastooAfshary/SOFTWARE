@@ -9,12 +9,12 @@ import java.util.List;
 import java.util.Map;
 import java.util.Objects;
 
-public class ProductService {
+public class ProductService implements ProductLookup {
     private final Map<String, Product> products;
     private final Map<String, Category> categories;
-    private final UserService userService;
+    private final AdminAccess userService;
 
-    public ProductService(UserService userService, List<Category> initialCategories, List<Product> initialProducts) {
+    public ProductService(AdminAccess userService, List<Category> initialCategories, List<Product> initialProducts) {
         this.userService = Objects.requireNonNull(userService);
         this.products = new LinkedHashMap<>();
         this.categories = new LinkedHashMap<>();

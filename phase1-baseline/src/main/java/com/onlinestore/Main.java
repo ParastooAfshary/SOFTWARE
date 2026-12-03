@@ -10,9 +10,10 @@ import java.util.UUID;
 
 public class Main {
     public static void main(String[] args) {
+        PasswordHasher hasher = new Pbkdf2PasswordHasher();
         User admin = new User(UUID.randomUUID().toString(), "Store Admin", "admin@example.com",
-                "09120000000", UserService.hashPassword("Admin123!"), UserRole.ADMIN);
-        UserService users = new UserService(admin);
+                "09120000000", hasher.hash("Admin123!"), UserRole.ADMIN);
+        UserService users = new UserService(admin, hasher);
         List<Category> categories = List.of(
                 new Category("electronics", "Electronics", "Electronic devices"),
                 new Category("books", "Books", "Printed books"),
@@ -40,11 +41,12 @@ public class Main {
                 new Product("P119", "Jacket", "Lightweight casual jacket", new BigDecimal("2100000"), "fashion", 9));
         ProductService productService = new ProductService(users, categories, products);
         CartService cartService = new CartService(productService, users);
-        OrderService orderService = new OrderService(cartService, productService, users);
-        PaymentService paymentService = new PaymentService(orderService, new SimulatedPaymentGateway());
+        OrderService orderService = new OrderService(cartService, productService, users, users);
+        SimulatedPaymentGateway gateway = new SimulatedPaymentGateway();
+        PaymentService paymentService = new PaymentService(orderService, gateway);
         ReviewService reviewService = new ReviewService(orderService);
         System.out.println("DEMO ADMIN: admin@example.com / Admin123!");
         new ShopCLI(new Scanner(System.in), users, productService, cartService,
-                orderService, paymentService, reviewService).start();
+                orderService, paymentService, reviewService, gateway).start();
     }
 }
