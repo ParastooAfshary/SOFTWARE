@@ -1,0 +1,50 @@
+digraph G { graph [bgcolor="white", pad="0.22", nodesep="0.32", ranksep="0.55", fontname="DejaVu Sans", fontsize=12, labelloc=t, splines=polyline]; node [fontname="DejaVu Sans", fontsize=10, shape=box, style="filled", fillcolor="#f5f9fc", color="#45647d", penwidth=1.2]; edge [fontname="DejaVu Sans", fontsize=9, color="#45647d", arrowsize=.75];
+rankdir=TB; node [shape=box,style="rounded,filled"];
+start [shape=circle, label="", width=.18,height=.18,fillcolor="#243a4e",style=filled];
+select [shape=box,label="Customer selects Checkout"];
+address [shape=box,label="Choose saved address"];
+validate [shape=box,label="OrderService: validate customer, address, cart, products"];
+valid [shape=diamond,label="All checks pass?"];
+create [shape=box,label="Create Order + OrderItems (price snapshot)
+Store order; clear cart"];
+menu [shape=box,label="Show order ID; return to menu"];
+pay [shape=box,label="Customer selects Payments and order ID"];
+eligible [shape=diamond,label="Payment allowed?"];
+attempt [shape=box,label="Create new Payment
+requestPayment()"];
+verify [shape=diamond,label="verifyPayment() true?"];
+success [shape=box,label="Payment SUCCESS
+Order PAID"];
+failure [shape=diamond,label="Result message FAILED?"];
+failed [shape=box,label="Payment FAILED
+Order PAYMENT_FAILED"];
+unverified [shape=box,label="Payment UNVERIFIED
+Order PAYMENT_FAILED"];
+again [shape=diamond,label="Customer chooses retry?"];
+error [shape=box,label="Show error / return to menu"];
+end [shape=doublecircle,label="",width=.2,height=.2,fillcolor="#243a4e",style=filled];
+start -> select [label=""];
+select -> address [label=""];
+address -> validate [label=""];
+validate -> valid [label=""];
+valid -> create [label="yes"];
+valid -> error [label="no / exception"];
+create -> menu [label=""];
+menu -> pay [label="later"];
+pay -> eligible [label=""];
+eligible -> attempt [label="pending / failed"];
+eligible -> error [label="paid / invalid"];
+attempt -> verify [label="result"];
+attempt -> error [label="runtime error*"];
+verify -> success [label="yes"];
+verify -> failure [label="no"];
+failure -> failed [label="yes"];
+failure -> unverified [label="no"];
+failed -> again [label=""];
+unverified -> again [label=""];
+again -> pay [label="yes"];
+again -> end [label="no"];
+success -> end [label=""];
+error -> end [label=""];
+
+}

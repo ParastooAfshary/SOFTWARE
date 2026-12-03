@@ -1,0 +1,35 @@
+digraph G { graph [bgcolor="white", pad="0.22", nodesep="0.32", ranksep="0.55", fontname="DejaVu Sans", fontsize=12, labelloc=t, splines=polyline]; node [fontname="DejaVu Sans", fontsize=10, shape=box, style="filled", fillcolor="#f5f9fc", color="#45647d", penwidth=1.2]; edge [fontname="DejaVu Sans", fontsize=9, color="#45647d", arrowsize=.75];
+rankdir=TB;
+main [shape=component,label="«component»
+Bootstrap / Main"];
+cli [shape=component,label="«component»
+CLI (ShopCLI)"];
+services [shape=component,label="«component»
+Application Services
+User / Product / Cart / Order / Payment / Review"];
+model [shape=component,label="«component»
+Domain Model
+Entities / Value Objects / Enums"];
+crypto [shape=component,label="«component»
+PBKDF2 adapter"];
+gateway [shape=component,label="«component»
+Simulated payment adapter"];
+hash [shape=ellipse,label="«interface» PasswordHasher"];
+pg [shape=ellipse,label="«interface» PaymentGateway"];
+sim [shape=ellipse,label="«interface» SimulationControl"];
+store [shape=note,label="In-memory maps
+inside services (not a separate database)"];
+main -> cli [style=dashed,label="construct / start"];
+main -> services [style=dashed,label="wire"];
+main -> crypto [style=dashed]; main -> gateway [style=dashed];
+cli -> services [style=dashed,label="calls"];
+cli -> sim [style=dashed,label="demo only"];
+services -> model [style=dashed,label="uses"];
+services -> hash [style=dashed,label="requires"];
+services -> pg [style=dashed,label="requires"];
+crypto -> hash [style=dashed,arrowhead=empty,label="provides"];
+gateway -> pg [style=dashed,arrowhead=empty,label="provides"];
+gateway -> sim [style=dashed,arrowhead=empty,label="provides"];
+services -> store [style=dotted,arrowhead=none];
+
+}
