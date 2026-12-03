@@ -1,0 +1,17 @@
+digraph G { graph [bgcolor="white", pad="0.22", nodesep="0.32", ranksep="0.55", fontname="DejaVu Sans", fontsize=12, labelloc=t, splines=polyline]; node [fontname="DejaVu Sans", fontsize=10, shape=box, style="filled", fillcolor="#f5f9fc", color="#45647d", penwidth=1.2]; edge [fontname="DejaVu Sans", fontsize=9, color="#45647d", arrowsize=.75];
+rankdir=TB;
+actor [shape=plaintext,label="Customer / Admin"];
+subgraph cluster_machine {label="«device» Local PC / laptop";style=rounded;color="#45647d";
+subgraph cluster_os {label="«executionEnvironment» Windows or Linux / macOS";style=rounded;color="#7895ac";
+terminal [label="Terminal / IntelliJ console"];
+subgraph cluster_jvm {label="«executionEnvironment» JVM 17+";style=rounded;color="#7895ac";
+jar [shape=note,label="«artifact» OnlineStorePhase2.jar
+Main + CLI + services + model"];
+heap [shape=box,label="JVM heap
+Users / carts / products / orders / payments / reviews"];
+jar -> heap [label="in-process data",style=dashed];
+} terminal -> jar [label="stdin / stdout",dir=both];
+}}
+actor -> terminal [label="keyboard / display",dir=both];
+
+}

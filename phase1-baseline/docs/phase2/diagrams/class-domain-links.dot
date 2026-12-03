@@ -1,0 +1,16 @@
+digraph G { graph [bgcolor="white", pad="0.22", nodesep="0.32", ranksep="0.55", fontname="DejaVu Sans", fontsize=12, labelloc=t, splines=polyline]; node [fontname="DejaVu Sans", fontsize=10, shape=box, style="filled", fillcolor="#f5f9fc", color="#45647d", penwidth=1.2]; edge [fontname="DejaVu Sans", fontsize=9, color="#45647d", arrowsize=.75];
+rankdir=LR;
+User [label="User"];
+ShoppingCart [label="ShoppingCart"];
+Order [label="Order"];
+Review [label="Review"];
+Product [label="Product"];
+OrderItem [label="OrderItem"];
+User -> ShoppingCart [dir=none, taillabel="1", headlabel="0..1", label="customerId" ];
+User -> Order [dir=none, taillabel="1", headlabel="0..*", label="customerId" ];
+User -> Review [dir=none, taillabel="1", headlabel="0..*", label="customerId" ];
+Product -> Review [dir=none, taillabel="1", headlabel="0..*", label="productId" ];
+Product -> OrderItem [dir=none, taillabel="1", headlabel="0..*", label="productId / snapshot" ];
+Order -> OrderItem [dir=back, arrowtail=diamond, taillabel="1", headlabel="1..*", label=""];
+
+}

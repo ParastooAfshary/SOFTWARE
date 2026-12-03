@@ -1,0 +1,26 @@
+digraph G { graph [bgcolor="white", pad="0.22", nodesep="0.32", ranksep="0.55", fontname="DejaVu Sans", fontsize=12, labelloc=t, splines=polyline]; node [fontname="DejaVu Sans", fontsize=10, shape=box, style="filled", fillcolor="#f5f9fc", color="#45647d", penwidth=1.2]; edge [fontname="DejaVu Sans", fontsize=9, color="#45647d", arrowsize=.75];
+rankdir=TB;
+Main [shape=plain, label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5" COLOR="#45647d" BGCOLOR="white"><TR><TD BGCOLOR="#deebf5"><B>Main</B></TD></TR><HR/><TR><TD ALIGN="LEFT"> </TD></TR><HR/><TR><TD ALIGN="LEFT">+ main(String[]): void<BR ALIGN="LEFT"/></TD></TR></TABLE>>];
+ShopCLI [shape=record,label="{ShopCLI|- currentSession: Session\l- scanner: Scanner\l|+ start()\l+ showGuestMenu()\l+ showCustomerMenu()\l+ showAdminMenu()\l+ handlePayments()\l}"];
+UserService [label="UserService"];
+ProductService [label="ProductService"];
+CartService [label="CartService"];
+OrderService [label="OrderService"];
+PaymentService [label="PaymentService"];
+ReviewService [label="ReviewService"];
+SimulationControl [label="SimulationControl"];
+SimulatedPaymentGateway [label="SimulatedPaymentGateway"];
+Pbkdf2PasswordHasher [label="Pbkdf2PasswordHasher"];
+Main -> ShopCLI [style=dashed, arrowhead=vee,label="creates / starts"];
+Main -> Pbkdf2PasswordHasher [style=dashed, arrowhead=vee,label="creates"];
+Main -> SimulatedPaymentGateway [style=dashed, arrowhead=vee,label="creates"];
+ShopCLI -> UserService [style=dashed, arrowhead=vee,label=""];
+ShopCLI -> ProductService [style=dashed, arrowhead=vee,label=""];
+ShopCLI -> CartService [style=dashed, arrowhead=vee,label=""];
+ShopCLI -> OrderService [style=dashed, arrowhead=vee,label=""];
+ShopCLI -> PaymentService [style=dashed, arrowhead=vee,label=""];
+ShopCLI -> ReviewService [style=dashed, arrowhead=vee,label=""];
+ShopCLI -> SimulationControl [style=dashed, arrowhead=vee,label=""];
+SimulatedPaymentGateway -> SimulationControl [style=dashed,arrowhead=empty];
+
+}

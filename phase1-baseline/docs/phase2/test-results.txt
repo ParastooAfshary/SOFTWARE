@@ -1,0 +1,10 @@
+Executed in local preparation environment using javac --release 17 (JDK 21).
+Phase 1 baseline: PASS: 44 assertions / negative-path checks.
+Phase 2:
+PASS: 44 assertions / negative-path checks.
+PASS: 8 SOLID contract checks.
+
+Git apply --check verified for both feature patches; patched sources match final sources byte-for-byte.
+Windows scripts not executed here.
+
+CLI entry-point smoke: guest menu opened, exit 0 succeeded.
