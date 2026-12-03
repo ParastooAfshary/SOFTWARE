@@ -7,7 +7,7 @@ import java.util.Map;
 import java.util.UUID;
 
 /** Demonstration-only payment gateway; no banking connections are made. */
-public class SimulatedPaymentGateway implements PaymentGateway {
+public class SimulatedPaymentGateway implements PaymentGateway, SimulationControl {
     private final Map<String, String> issuedReferences = new HashMap<>();
     private String nextOutcome = "SUCCESS";
     public void setNextOutcome(String outcome) {

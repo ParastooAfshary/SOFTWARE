@@ -8,12 +8,14 @@ import java.util.Map;
 import java.util.Objects;
 import java.util.UUID;
 
-public class OrderService {
+public class OrderService implements CustomerOrderReader, PaymentOrderAccess {
     private final Map<String, Order> orders;
-    private final CartService cartService;
-    private final ProductService productService;
-    private final UserService userService;
-    public OrderService(CartService cartService, ProductService productService, UserService userService) {
+    private final CartAccess cartService;
+    private final ProductLookup productService;
+    private final CustomerAccess userService;
+    private final AdminAccess adminAccess;
+    public OrderService(CartAccess cartService, ProductLookup productService, CustomerAccess userService, AdminAccess adminAccess) {
+        this.adminAccess = Objects.requireNonNull(adminAccess);
         this.orders = new LinkedHashMap<>();
         this.cartService = Objects.requireNonNull(cartService);
         this.productService = Objects.requireNonNull(productService);
@@ -49,21 +51,21 @@ public class OrderService {
         return order;
     }
     public List<Order> getAllOrders(String adminSessionId) {
-        userService.requireAdmin(adminSessionId);
+        adminAccess.requireAdmin(adminSessionId);
         return List.copyOf(orders.values());
     }
     public List<Order> filterOrdersByStatus(String adminSessionId, OrderStatus status) {
-        userService.requireAdmin(adminSessionId);
+        adminAccess.requireAdmin(adminSessionId);
         Objects.requireNonNull(status);
         return orders.values().stream().filter(o -> o.getStatus() == status).toList();
     }
-    Order findOrderForPayment(String orderId) {
+    public Order findOrderForPayment(String orderId) {
         Order order = orders.get(orderId);
         if (order == null) throw new IllegalArgumentException("Order not found.");
         return order;
     }
     public Order getOrderForAdmin(String adminSessionId, String orderId) {
-        userService.requireAdmin(adminSessionId);
+        adminAccess.requireAdmin(adminSessionId);
         Order order = orders.get(orderId);
         if (order == null) throw new IllegalArgumentException("Order not found.");
         return order;

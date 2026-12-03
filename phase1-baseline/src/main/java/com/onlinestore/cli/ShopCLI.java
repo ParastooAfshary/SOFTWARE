@@ -16,12 +16,14 @@ public class ShopCLI {
     private final CartService cartService;
     private final OrderService orderService;
     private final PaymentService paymentService;
+    private final SimulationControl simulationControl;
     private final ReviewService reviewService;
     private Session currentSession;
 
     public ShopCLI(Scanner scanner, UserService userService, ProductService productService,
                    CartService cartService, OrderService orderService, PaymentService paymentService,
-                   ReviewService reviewService) {
+                   ReviewService reviewService, SimulationControl simulationControl) {
+        this.simulationControl = java.util.Objects.requireNonNull(simulationControl);
         this.scanner = scanner;
         this.userService = userService;
         this.productService = productService;
@@ -200,7 +202,7 @@ public class ShopCLI {
         if (order.getStatus() == OrderStatus.PAID) { System.out.println("Order already paid."); return; }
         int simulation = readInt("Simulate: 1 Success | 2 Failed | 3 Unverified");
         String outcome = switch (simulation) { case 1 -> "SUCCESS"; case 2 -> "FAILED"; case 3 -> "UNVERIFIED"; default -> throw new IllegalArgumentException("Invalid simulation choice."); };
-        paymentService.setSimulationOutcome(outcome);
+        simulationControl.setNextOutcome(outcome);
         Payment payment = order.getStatus() == OrderStatus.PAYMENT_FAILED
                 ? paymentService.retryPayment(currentUserId(), orderId)
                 : paymentService.startPayment(currentUserId(), orderId);

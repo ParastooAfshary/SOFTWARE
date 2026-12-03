@@ -6,11 +6,11 @@ import java.util.Map;
 import java.util.Objects;
 import java.util.UUID;
 
-public class CartService {
+public class CartService implements CartAccess {
     private final Map<String, ShoppingCart> carts;
-    private final ProductService productService;
-    private final UserService userService;
-    public CartService(ProductService productService, UserService userService) {
+    private final ProductLookup productService;
+    private final CustomerAccess userService;
+    public CartService(ProductLookup productService, CustomerAccess userService) {
         this.carts = new LinkedHashMap<>();
         this.productService = Objects.requireNonNull(productService);
         this.userService = Objects.requireNonNull(userService);
