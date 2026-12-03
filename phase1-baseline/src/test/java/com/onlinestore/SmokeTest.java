@@ -20,19 +20,21 @@ public class SmokeTest {
         throw new AssertionError("Expected failure: " + message);
     }
     private record App(UserService users, ProductService products, CartService carts, OrderService orders,
-                       PaymentService payments, ReviewService reviews, String adminSession) { }
+                       PaymentService payments, ReviewService reviews, SimulationControl simulation, String adminSession) { }
     private static App app() {
+        PasswordHasher hasher = new Pbkdf2PasswordHasher();
         User admin = new User(UUID.randomUUID().toString(), "Admin", "admin@example.com", "09120000000",
-                UserService.hashPassword("Admin123!"), UserRole.ADMIN);
-        UserService users = new UserService(admin);
+                hasher.hash("Admin123!"), UserRole.ADMIN);
+        UserService users = new UserService(admin, hasher);
         ProductService products = new ProductService(users,
                 List.of(new Category("C1", "Books", ""), new Category("EMPTY", "Empty", "")),
                 List.of(new Product("P1", "Java Book", "Intro book", new BigDecimal("100"), "C1", 5),
                         new Product("P2", "Java 2", "Second book", new BigDecimal("200"), "C1", 2)));
         CartService carts = new CartService(products, users);
-        OrderService orders = new OrderService(carts, products, users);
-        PaymentService payments = new PaymentService(orders, new SimulatedPaymentGateway());
-        return new App(users, products, carts, orders, payments, new ReviewService(orders),
+        OrderService orders = new OrderService(carts, products, users, users);
+        SimulatedPaymentGateway gateway = new SimulatedPaymentGateway();
+        PaymentService payments = new PaymentService(orders, gateway);
+        return new App(users, products, carts, orders, payments, new ReviewService(orders), gateway,
                 users.login("admin@example.com", "Admin123!").getId());
     }
     private static User signup(App a, String suffix) {
@@ -87,15 +89,15 @@ public class SmokeTest {
         check(order.getTotalAmount().compareTo(new BigDecimal("300")) == 0, "immutable order price snapshot");
         fails(() -> a.orders.getOrderForCustomer(bob.getId(), order.getId()), "cross-account order read");
         check(a.orders.getAllOrders(a.adminSession).size() == 1, "admin sees all orders");
-        a.payments.setSimulationOutcome("FAILED");
+        a.simulation.setNextOutcome("FAILED");
         Payment failed = a.payments.startPayment(alice.getId(), order.getId());
         check(failed.getStatus() == PaymentStatus.FAILED && order.getStatus() == OrderStatus.PAYMENT_FAILED,
                 "failed payment not paid");
-        a.payments.setSimulationOutcome("UNVERIFIED");
+        a.simulation.setNextOutcome("UNVERIFIED");
         Payment unverified = a.payments.retryPayment(alice.getId(), order.getId());
         check(unverified.getStatus() == PaymentStatus.UNVERIFIED && order.getStatus() != OrderStatus.PAID,
                 "unverified payment not paid");
-        a.payments.setSimulationOutcome("SUCCESS");
+        a.simulation.setNextOutcome("SUCCESS");
         Payment success = a.payments.retryPayment(alice.getId(), order.getId());
         check(success.getStatus() == PaymentStatus.SUCCESS && order.getStatus() == OrderStatus.PAID,
                 "successful verified payment");

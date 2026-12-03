@@ -1,0 +1,27 @@
+digraph G { graph [bgcolor="white", pad="0.22", nodesep="0.32", ranksep="0.55", fontname="DejaVu Sans", fontsize=12, labelloc=t, splines=polyline]; node [fontname="DejaVu Sans", fontsize=10, shape=box, style="filled", fillcolor="#f5f9fc", color="#45647d", penwidth=1.2]; edge [fontname="DejaVu Sans", fontsize=9, color="#45647d", arrowsize=.75];
+rankdir=TB;
+u [shape=plain,label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="6" COLOR="#45647d"><TR><TD BGCOLOR="#deebf5"><U>customer : User</U></TD></TR><HR/><TR><TD ALIGN="LEFT">id = U1<BR ALIGN="LEFT"/>role = CUSTOMER<BR ALIGN="LEFT"/>active = true<BR ALIGN="LEFT"/></TD></TR></TABLE>>];
+session [shape=plain,label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="6" COLOR="#45647d"><TR><TD BGCOLOR="#deebf5"><U>session : Session</U></TD></TR><HR/><TR><TD ALIGN="LEFT">userId = U1<BR ALIGN="LEFT"/>active = true<BR ALIGN="LEFT"/></TD></TR></TABLE>>];
+a [shape=plain,label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="6" COLOR="#45647d"><TR><TD BGCOLOR="#deebf5"><U>address : Address</U></TD></TR><HR/><TR><TD ALIGN="LEFT">id = A1<BR ALIGN="LEFT"/>city = Tehran<BR ALIGN="LEFT"/></TD></TR></TABLE>>];
+cat [shape=plain,label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="6" COLOR="#45647d"><TR><TD BGCOLOR="#deebf5"><U>electronics : Category</U></TD></TR><HR/><TR><TD ALIGN="LEFT">id = electronics<BR ALIGN="LEFT"/></TD></TR></TABLE>>];
+p [shape=plain,label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="6" COLOR="#45647d"><TR><TD BGCOLOR="#deebf5"><U>mouse : Product</U></TD></TR><HR/><TR><TD ALIGN="LEFT">id = P100<BR ALIGN="LEFT"/>price = 450000<BR ALIGN="LEFT"/>stockQuantity = 20<BR ALIGN="LEFT"/>active = true<BR ALIGN="LEFT"/></TD></TR></TABLE>>];
+cart [shape=plain,label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="6" COLOR="#45647d"><TR><TD BGCOLOR="#deebf5"><U>cart : ShoppingCart</U></TD></TR><HR/><TR><TD ALIGN="LEFT">customerId = U1<BR ALIGN="LEFT"/>items = []<BR ALIGN="LEFT"/></TD></TR></TABLE>>];
+o [shape=plain,label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="6" COLOR="#45647d"><TR><TD BGCOLOR="#deebf5"><U>order : Order</U></TD></TR><HR/><TR><TD ALIGN="LEFT">id = O1<BR ALIGN="LEFT"/>customerId = U1<BR ALIGN="LEFT"/>totalAmount = 900000<BR ALIGN="LEFT"/>status = PAID<BR ALIGN="LEFT"/></TD></TR></TABLE>>];
+item [shape=plain,label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="6" COLOR="#45647d"><TR><TD BGCOLOR="#deebf5"><U>line : OrderItem</U></TD></TR><HR/><TR><TD ALIGN="LEFT">productId = P100<BR ALIGN="LEFT"/>unitPrice = 450000<BR ALIGN="LEFT"/>quantity = 2<BR ALIGN="LEFT"/></TD></TR></TABLE>>];
+pay1 [shape=plain,label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="6" COLOR="#45647d"><TR><TD BGCOLOR="#deebf5"><U>first : Payment</U></TD></TR><HR/><TR><TD ALIGN="LEFT">id = T1<BR ALIGN="LEFT"/>orderId = O1<BR ALIGN="LEFT"/>amount = 900000<BR ALIGN="LEFT"/>status = FAILED<BR ALIGN="LEFT"/></TD></TR></TABLE>>];
+pay2 [shape=plain,label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="6" COLOR="#45647d"><TR><TD BGCOLOR="#deebf5"><U>retry : Payment</U></TD></TR><HR/><TR><TD ALIGN="LEFT">id = T2<BR ALIGN="LEFT"/>orderId = O1<BR ALIGN="LEFT"/>amount = 900000<BR ALIGN="LEFT"/>status = SUCCESS<BR ALIGN="LEFT"/></TD></TR></TABLE>>];
+review [shape=plain,label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="6" COLOR="#45647d"><TR><TD BGCOLOR="#deebf5"><U>review : Review</U></TD></TR><HR/><TR><TD ALIGN="LEFT">customerId = U1<BR ALIGN="LEFT"/>productId = P100<BR ALIGN="LEFT"/>rating = 5<BR ALIGN="LEFT"/></TD></TR></TABLE>>];
+u -> session [dir=none, taillabel="", headlabel="", label="userId" ];
+u -> a [dir=none, taillabel="", headlabel="", label="saved" ];
+u -> cart [dir=none, taillabel="", headlabel="", label="customerId" ];
+u -> o [dir=none, taillabel="", headlabel="", label="customerId" ];
+o -> a [dir=none, taillabel="", headlabel="", label="shippingAddress" ];
+o -> item [dir=none, taillabel="", headlabel="", label="items" ];
+cat -> p [dir=none, taillabel="", headlabel="", label="categoryId" ];
+p -> item [dir=none, taillabel="", headlabel="", label="productId" ];
+o -> pay1 [dir=none, taillabel="", headlabel="", label="orderId" ];
+o -> pay2 [dir=none, taillabel="", headlabel="", label="orderId" ];
+u -> review [dir=none, taillabel="", headlabel="", label="customerId" ];
+p -> review [dir=none, taillabel="", headlabel="", label="productId" ];
+
+}
