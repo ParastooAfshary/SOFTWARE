@@ -102,4 +102,52 @@ java -ea -cp out com.onlinestore.SmokeTest
 
 ## نکته درباره مجوز دسترسی
 
-کنسول شناسه کاربر را از نشست فعال می‌گیرد و اجازه واردکردن شناسه دلخواه برای مشاهده سفارش دیگران را نمی‌دهد. در سرویس‌های مربوط به مشتری هم نشست فعال بررسی می‌شود. با این حال، چون مدل اولیه متدهایی با ورودی `customerId` تعریف کرده و نه توکن نشست، این پیاده‌سازی یک **برنامه آموزشی محلی** است و API احراز هویت مناسب برای اتصال مستقیم به کلاینت غیرقابل‌اعتماد محسوب نمی‌شود؛ برای چنین کاربردی باید امضاهای سرویس‌ها را به دریافت session/token تغییر داد و مدل نیز همزمان اصلاح شود.
+کنسول شناسه کاربر را از نشست فعال می‌گیرد و اجازه واردکردن شناسه دلخواه برای مشاهده سفارش دیگران را نمی‌دهد. در سرویس‌های مربوط به مشتری هم نشست فعال بررسی می‌شود. با این حال، چون مدل اولیه متدهایی با ورودی `customerId` تعریف کرده و نه توکن نشست، این پیاده‌سازی یک **برنامه آموزشی محلی** است و API احراز هویت مناسب برای اتصال مستقیم به کلاینت غیرقابل‌اعتماد محسوب نمی‌شود؛ برای چنین کاربردی باید امضاهای سرویس‌ها را به دریافت session/token تغییر داد و مدل نیز همزمان اصلاح شود
+## Phase 2 Execution and Testing
+
+### Requirements
+
+- Java Development Kit (JDK) 17
+- Windows or Linux
+- Command-line terminal
+
+### Running the Application
+
+Open a terminal in the `phase1-baseline` directory.
+
+On Windows:
+
+```bash
+run.bat
+```
+
+On Linux:
+
+```bash
+bash run.sh
+```
+
+### Running the Tests
+
+On Windows:
+
+```bash
+test.bat
+```
+
+On Linux:
+
+```bash
+bash test.sh
+```
+
+### Test Results
+
+- SmokeTest: 44 checks passed.
+- SolidContractTest: 8 checks passed.
+- Total: 52 checks passed.
+
+### Phase 2 Documentation
+
+The UML diagrams, design report and test results
+are available in the `docs/phase2` directory..
