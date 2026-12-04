@@ -8,3 +8,10 @@ Git apply --check verified for both feature patches; patched sources match final
 Windows scripts not executed here.
 
 CLI entry-point smoke: guest menu opened, exit 0 succeeded.
+Windows Verification:
+Java 17 compilation: PASS
+Application execution: PASS
+Windows test.bat execution: PASS
+SmokeTest: 44 checks passed
+SolidContractTest: 8 checks passed
+Total: 52 checks passed
