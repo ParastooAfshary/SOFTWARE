@@ -1,0 +1,32 @@
+# Java
+*.class
+*.jar
+
+# Build outputs
+target/
+out/
+build/
+
+# IntelliJ IDEA
+.idea/
+*.iml
+*.ipr
+*.iws
+
+# Eclipse
+.classpath
+.project
+.settings/
+
+# VS Code
+.vscode/
+
+# Temporary files
+sources.txt
+tests.txt
+all-sources.txt
+*.log
+
+# Operating system
+.DS_Store
+Thumbs.db
